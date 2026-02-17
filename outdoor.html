@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kanna Tiles Mart — outdoor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="tiles, outdoor tiles, kanna tiles">
+  <meta name="description" content="outdoor tile collection">
+
+  <link href="img/interior.png" rel="icon">
+
+  <!-- Google Web Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Optional library CSS references (keep if you use them) -->
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <!-- Your custom stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+
+  <style>
+    /* small styles for left filter column */
+    .filters { background: #fff; border: 1px solid #e6e6e6; padding: 20px; border-radius: 6px; }
+    .filters h5 { margin-bottom: 12px; font-weight:600; }
+    .product-card { cursor: pointer; transition: transform .12s; outline: none; }
+    .product-card:hover, .product-card:focus { transform: translateY(-4px); box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+    .modal-product-img { width:100%; max-height:320px; object-fit:cover; border-radius:4px; }
+
+    .filters-sticky { position: sticky; top: 100px; height: calc(100vh - 140px); overflow-y: auto; }
+
+    @media (max-width: 991px) { .filters { margin-bottom: 20px; position: relative; top: 0; height: auto; } .filters-sticky { position: relative; height: auto; top:0; } }
+
+    .fab-stack { position: fixed; right: 18px; bottom: 18px; z-index: 1200; display:flex; flex-direction:column; gap:12px; align-items:center; }
+    .fab-btn { width:56px; height:56px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; color:#fff; background:#001f54; box-shadow: 0 6px 18px rgba(0,0,0,0.18); border:none; transition: transform .12s, box-shadow .12s, opacity .12s; font-size:20px; }
+    .fab-btn:focus { outline:2px solid rgba(255,255,255,0.14); outline-offset:2px; }
+    .fab-btn:hover { transform: translateY(-4px); box-shadow:0 10px 28px rgba(0,0,0,0.24); opacity:0.98; }
+    .fab-badge { position:absolute; top:-6px; right:-6px; background:#ffeb3b; color:#000; width:20px; height:20px; border-radius:50%; font-size:12px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+    .fab-btn i { color: inherit; line-height:1; }
+    @media (max-width:420px) { .fab-stack { right:12px; bottom:12px; gap:10px; } .fab-btn { width:48px; height:48px; font-size:18px; } }
+
+    .card-img-top { height:180px; object-fit:cover; }
+    .pagination-container { margin-top:10px; }
+    .site-navbar-inner { max-width:1200px; margin:0 auto; padding-left:15px; padding-right:15px; }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="container-fluid bg-dark py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 text-center text-lg-left mb-2 mb-lg-0">
+          <div class="d-inline-flex align-items-center">
+            <a class="text-white pr-3" href="">FAQs</a><span class="text-white">|</span><a class="text-white px-3" href="">Help</a><span class="text-white">|</span><a class="text-white pl-3" href="">Support</a>
+          </div>
+        </div>
+        <div class="col-md-6 text-center text-lg-right">
+          <div class="d-inline-flex align-items-center">
+            <a class="text-white px-3" href="#"><i class="fab fa-facebook-f"></i></a>
+            <a class="text-white px-3" href="#"><i class="fab fa-twitter"></i></a>
+            <a class="text-white px-3" href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a class="text-white px-3" href="#"><i class="fab fa-instagram"></i></a>
+            <a class="text-white pl-3" href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0">
+        <div class="container position-relative" style="z-index: 9;">
+            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark py-3 py-lg-0 pl-3 pl-lg-5">
+                <a href="" class="navbar-brand">
+                    <h1 class="m-0 display-5 text-white"><span class="text-primary">KANNA</span>TILES MART</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                        <a href="index.html" class="nav-item nav-link active">Home</a>
+                        <a href="#Collection.html" class="nav-item nav-link active">Collection</a>
+                        <div class="nav-item dropdown">
+                            <a href="product.html" class="nav-link dropdown-toggle" data-toggle="dropdown">Product</a>
+                            <div class="dropdown-menu rounded-0 m-0">
+                                <a href="floor.html" class="dropdown-item">Floor</a>
+                                <a href="wall.html" class="dropdown-item">Wall</a>
+                                <a href="outdoor.html" class="dropdown-item">Outdoor</a>
+                                <a href="kitchen.html" class="dropdown-item">Kitchen</a>
+                            </div>
+                        </div>
+                        <a href="catalogues.html" class="nav-item nav-link">Catalogue</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                       
+
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+  <!-- Under Nav -->
+  <div class="container-fluid bg-white py-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 text-left mb-3 mb-lg-0">
+          <div class="d-inline-flex text-left">
+            <h1 class="flaticon-office font-weight-normal text-primary m-0 mr-3"></h1>
+            <div class="d-flex flex-column"><h5>Our Office</h5><p class="m-0">Karuvalur, India</p></div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-left text-lg-center mb-3 mb-lg-0">
+          <div class="d-inline-flex text-left">
+            <h1 class="flaticon-email font-weight-normal text-primary m-0 mr-3"></h1>
+            <div class="d-flex flex-column"><h5>Email Us</h5><p class="m-0">kannatilesmart@gmail.com</p></div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-left text-lg-right mb-3 mb-lg-0">
+          <div class="d-inline-flex text-left">
+            <h1 class="flaticon-telephone font-weight-normal text-primary m-0 mr-3"></h1>
+            <div class="d-flex flex-column"><h5>Call Us</h5><p class="m-0">9894018168</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="container-fluid bg-secondary py-5">
+    <div class="container py-5">
+      <div class="row align-items-center py-4">
+        <div class="col-md-6 text-center text-md-left"><h1 class="mb-4 mb-md-0 text-primary text-uppercase">outdoor</h1></div>
+        <div class="col-md-6 text-center text-md-right">
+          <div class="d-inline-flex align-items-center">
+            <a class="btn btn-outline-primary" href="">Home</a>
+            <i class="fas fa-angle-double-right text-primary mx-2"></i>
+            <a class="btn btn-outline-primary disabled" href="">outdoor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- outdoor Grid -->
+  <div class="container-fluid bg-light pt-5 px-4">
+    <div class="py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10 col text-center mb-4">
+          <h4 class="text-primary font-weight-normal text-uppercase mb-3">outdoor Collection</h4>
+          <h1 class="mb-4">Explore our outdoor tile collection</h1>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Filters -->
+        <div class="col-lg-3 col-md-4 mb-4">
+          <div class="filters filters-sticky">
+            <h5>Filters</h5>
+            <div class="form-group"><label for="filterCategory">Category</label><select id="filterCategory" class="form-control"></select></div>
+            <div class="form-group"><label for="filterSize">Size</label><select id="filterSize" class="form-control"></select></div>
+            <div class="form-group"><label for="filterFinish">Finishes</label><select id="filterFinish" class="form-control"></select></div>
+            <div class="mt-3 d-flex gap-2"><button id="clearFilters" class="btn btn-sm btn-outline-secondary">Clear</button><button id="applyFiltersBtn" class="btn btn-sm btn-primary">Apply</button></div>
+            <div class="mt-3"><small class="small-muted">Tip: selecting filters will auto-apply. If only one product matches, it will open automatically.</small></div>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <div class="col-lg-9 col-md-8">
+          <div class="row pb-3" id="productGrid">
+            <!-- product cards injected by JS -->
+          </div>
+
+          <div class="col-md-12 mb-4 px-0 pagination-container">
+            <nav aria-label="Page navigation">
+              <ul class="pagination justify-content-center mb-0" id="paginationControls"></ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (kept same style) -->
+  <div class="container-fluid bg-dark text-white py-5 px-sm-3 px-md-5">
+    <div class="row pt-5">
+      <div class="col-lg-3 col-md-6 mb-5">
+        <h4 class="text-primary mb-4">Get In Touch</h4>
+        <p><i class="fa fa-map-marker-alt mr-2"></i>Karuvalur, India</p>
+        <p><i class="fa fa-phone-alt mr-2"></i>9894018168</p>
+        <p><i class="fa fa-envelope mr-2"></i>kannatilesmart@gmail.com</p>
+        <div class="d-flex justify-content-start mt-4">
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width:38px;height:38px;" href="#"><i class="fab fa-twitter"></i></a>
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width:38px;height:38px;" href="#"><i class="fab fa-facebook-f"></i></a>
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width:38px;height:38px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a class="btn btn-outline-light rounded-circle text-center mr-2 px-0" style="width:38px;height:38px;" href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+                 <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-primary mb-4">Quick Links</h4>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right mr-2"></i>Home</a>
+                    <a class="text-white mb-2" href="product.html"><i class="fa fa-angle-right mr-2"></i>Product</a>
+                    <a class="text-white mb-2" href="catalogues.html"><i class="fa fa-angle-right mr-2"></i>Catalogue</a>
+                    <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right mr-2"></i>About</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right mr-2"></i>Contact</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-primary mb-4">Popular Links</h4>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right mr-2"></i>Home</a>
+                    <a class="text-white mb-2" href="product.html"><i class="fa fa-angle-right mr-2"></i>Product</a>
+                    <a class="text-white mb-2" href="catalogues.html"><i class="fa fa-angle-right mr-2"></i>Catalogue</a>
+                    <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right mr-2"></i>About</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right mr-2"></i>Contact</a>
+                </div>
+            </div>
+      <div class="col-lg-3 col-md-6 mb-5">
+        <h4 class="text-primary mb-4">Newsletter</h4>
+        <form action="">
+          <div class="form-group"><input type="text" class="form-control border-0" placeholder="Your Name" required></div>
+          <div class="form-group"><input type="email" class="form-control border-0" placeholder="Your Email" required></div>
+          <div><button class="btn btn-lg btn-primary btn-block border-0" type="submit">Submit Now</button></div>
+        </form>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="productModalLabel" class="modal-title">Product details</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6"><img id="modalImg" class="modal-product-img" src="" alt=""></div>
+            <div class="col-md-6">
+              <h4 id="modalName" class="mb-2"></h4>
+              <p id="modalDesc" class="small mb-3"></p>
+              <ul class="list-unstyled">
+                <li><strong>Category:</strong> <span id="modalCategory"></span></li>
+                <li><strong>Size:</strong> <span id="modalSize"></span></li>
+                <li><strong>Finish:</strong> <span id="modalFinish"></span></li>
+               
+              </ul>
+              <div class="form-inline mt-3 d-flex align-items-center gap-2">
+                <label class="small-muted mr-2">Quantity</label>
+                <input id="modalQty" type="number" min="1" value="1" class="form-control form-control-sm" style="width:90px;">
+                <button id="addToQuote" class="btn btn-primary btn-sm ml-2">Add to Quote</button>
+              </div>
+              <div class="mt-3"><button class="btn btn-outline-secondary" data-dismiss="modal">Close</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Modal -->
+  <div class="modal fade" id="quoteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-right" style="max-width:420px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="quoteModalLabel" class="modal-title">Your Quote</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+        </div>
+        <div class="modal-body" id="quoteBody"></div>
+        <div class="modal-footer">
+          <button id="clearQuote" class="btn btn-outline-secondary">Clear</button>
+          <button id="sendQuote" class="btn btn-primary">Send Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating actions -->
+  <div class="fab-stack" aria-hidden="false">
+    <a href="tel:+918994018168" class="fab-btn" title="Call Us" aria-label="Call Us"><i class="bi bi-telephone-fill"></i></a>
+    <a id="wa-fab" href="https://wa.me/919894018168" target="_blank" rel="noopener noreferrer" class="fab-btn" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    <button id="openQuote" class="fab-btn" title="Open Quote" aria-label="Open Quote" type="button" style="position:relative;">
+      <i class="fa fa-list"></i>
+      <span class="fab-badge" id="quoteCount">0</span>
+    </button>
+  </div>
+
+  <!-- JS libraries -->
+  <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="lib/lightbox/js/lightbox.min.js"></script>
+
+  <!-- Contact JS (optional) -->
+  <script src="mail/jqBootstrapValidation.min.js"></script>
+  <script src="mail/contact.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Quote helpers
+    const QUOTE_KEY = 'kanna_quote_items';
+    function getQuote(){ const raw = localStorage.getItem(QUOTE_KEY); return raw?JSON.parse(raw):[]; }
+    function saveQuote(arr){ localStorage.setItem(QUOTE_KEY, JSON.stringify(arr)); updateQuoteCount(); }
+    function updateQuoteCount(){ const items = getQuote(); const count = items.reduce((s,i)=> s + (i.qty||0), 0); $('#quoteCount').text(count); }
+
+    // Pagination config
+    const ITEMS_PER_PAGE = 12; // <-- 12 per page
+    let currentPage = 1;
+    let currentFilteredCards = [];
+
+    // PRODUCTS array (60 items). Images: img/outdoor/*.png (make sure to upload names)
+const PRODUCTS = [
+  {id:'p1', name:'193132', category:'outdoor', size:'600x600', finish:'Stone', price:450, desc:'outdoor tile 01', img:'img/outdoor/Screenshot 2025-10-15 193132.png'},
+  {id:'p2', name:'193139', category:'outdoor', size:'400x400', finish:'Matte', price:420, desc:'outdoor tile 02', img:'img/outdoor/Screenshot 2025-10-15 193139.png'},
+  {id:'p3', name:'193148', category:'outdoor', size:'800x1200', finish:'Textured', price:480, desc:'outdoor tile 03', img:'img/outdoor/Screenshot 2025-10-15 193148.png'},
+  {id:'p4', name:'193156', category:'outdoor', size:'300x600', finish:'Glossy', price:460, desc:'outdoor tile 04', img:'img/outdoor/Screenshot 2025-10-15 193156.png'},
+  {id:'p5', name:'193208', category:'outdoor', size:'600x1200', finish:'Rustic', price:430, desc:'outdoor tile 05', img:'img/outdoor/Screenshot 2025-10-15 193208.png'},
+  {id:'p6', name:'193215', category:'outdoor', size:'800x800', finish:'Stone', price:495, desc:'outdoor tile 06', img:'img/outdoor/Screenshot 2025-10-15 193215.png'},
+  {id:'p7', name:'193224', category:'outdoor', size:'600x900', finish:'Matt', price:455, desc:'outdoor tile 07', img:'img/outdoor/Screenshot 2025-10-15 193224.png'},
+  {id:'p8', name:'193234', category:'outdoor', size:'300x450', finish:'Satin', price:470, desc:'outdoor tile 08', img:'img/outdoor/Screenshot 2025-10-15 193234.png'},
+  {id:'p9', name:'193248', category:'outdoor', size:'600x600', finish:'Wood', price:485, desc:'outdoor tile 09', img:'img/outdoor/Screenshot 2025-10-15 193248.png'},
+  {id:'p10', name:'193258', category:'outdoor', size:'400x800', finish:'Glossy', price:499, desc:'outdoor tile 10', img:'img/outdoor/Screenshot 2025-10-15 193258.png'},
+  {id:'p11', name:'193306', category:'outdoor', size:'800x1200', finish:'Textured', price:439, desc:'outdoor tile 11', img:'img/outdoor/Screenshot 2025-10-15 193306.png'},
+  {id:'p12', name:'193314', category:'outdoor', size:'600x900', finish:'Stone', price:512, desc:'outdoor tile 12', img:'img/outdoor/Screenshot 2025-10-15 193314.png'},
+  {id:'p13', name:'193322', category:'outdoor', size:'300x600', finish:'Matt', price:458, desc:'outdoor tile 13', img:'img/outdoor/Screenshot 2025-10-15 193322.png'},
+  {id:'p14', name:'193332', category:'outdoor', size:'400x400', finish:'Satin', price:422, desc:'outdoor tile 14', img:'img/outdoor/Screenshot 2025-10-15 193332.png'},
+  {id:'p15', name:'193344', category:'outdoor', size:'600x600', finish:'Rustic', price:489, desc:'outdoor tile 15', img:'img/outdoor/Screenshot 2025-10-15 193344.png'},
+  {id:'p16', name:'193354', category:'outdoor', size:'800x800', finish:'Glossy', price:467, desc:'outdoor tile 16', img:'img/outdoor/Screenshot 2025-10-15 193354.png'},
+  {id:'p17', name:'193401', category:'outdoor', size:'600x1200', finish:'Wood', price:431, desc:'outdoor tile 17', img:'img/outdoor/Screenshot 2025-10-15 193401.png'},
+  {id:'p18', name:'193411', category:'outdoor', size:'300x450', finish:'Textured', price:496, desc:'outdoor tile 18', img:'img/outdoor/Screenshot 2025-10-15 193411.png'},
+  {id:'p19', name:'193420', category:'outdoor', size:'400x800', finish:'Satin', price:457, desc:'outdoor tile 19', img:'img/outdoor/Screenshot 2025-10-15 193420.png'},
+  {id:'p20', name:'193429', category:'outdoor', size:'600x600', finish:'Matt', price:424, desc:'outdoor tile 20', img:'img/outdoor/Screenshot 2025-10-15 193429.png'},
+  {id:'p21', name:'193443', category:'outdoor', size:'800x1200', finish:'Rustic', price:483, desc:'outdoor tile 21', img:'img/outdoor/Screenshot 2025-10-15 193443.png'},
+  {id:'p22', name:'193453', category:'outdoor', size:'600x900', finish:'Stone', price:468, desc:'outdoor tile 22', img:'img/outdoor/Screenshot 2025-10-15 193453.png'},
+  {id:'p23', name:'193502', category:'outdoor', size:'300x600', finish:'Glossy', price:432, desc:'outdoor tile 23', img:'img/outdoor/Screenshot 2025-10-15 193502.png'},
+  {id:'p24', name:'193512', category:'outdoor', size:'400x400', finish:'Matt', price:497, desc:'outdoor tile 24', img:'img/outdoor/Screenshot 2025-10-15 193512.png'},
+  {id:'p25', name:'193528', category:'outdoor', size:'600x1200', finish:'Textured', price:456, desc:'outdoor tile 25', img:'img/outdoor/Screenshot 2025-10-15 193528.png'},
+  {id:'p26', name:'193540', category:'outdoor', size:'800x800', finish:'Wood', price:421, desc:'outdoor tile 26', img:'img/outdoor/Screenshot 2025-10-15 193540.png'},
+  {id:'p27', name:'193548', category:'outdoor', size:'600x600', finish:'Satin', price:484, desc:'outdoor tile 27', img:'img/outdoor/Screenshot 2025-10-15 193548.png'},
+  {id:'p28', name:'193600', category:'outdoor', size:'300x450', finish:'Rustic', price:469, desc:'outdoor tile 28', img:'img/outdoor/Screenshot 2025-10-15 193600.png'},
+  {id:'p29', name:'193607', category:'outdoor', size:'400x800', finish:'Stone', price:433, desc:'outdoor tile 29', img:'img/outdoor/Screenshot 2025-10-15 193607.png'},
+  {id:'p30', name:'193617', category:'outdoor', size:'800x1200', finish:'Matt', price:498, desc:'outdoor tile 30', img:'img/outdoor/Screenshot 2025-10-15 193617.png'},
+  {id:'p31', name:'193626', category:'outdoor', size:'600x900', finish:'Glossy', price:459, desc:'outdoor tile 31', img:'img/outdoor/Screenshot 2025-10-15 193626.png'},
+  {id:'p32', name:'193640', category:'outdoor', size:'300x600', finish:'Wood', price:425, desc:'outdoor tile 32', img:'img/outdoor/Screenshot 2025-10-15 193640.png'},
+  {id:'p33', name:'193650', category:'outdoor', size:'400x400', finish:'Textured', price:486, desc:'outdoor tile 33', img:'img/outdoor/Screenshot 2025-10-15 193650.png'},
+  {id:'p34', name:'193659', category:'outdoor', size:'600x1200', finish:'Rustic', price:470, desc:'outdoor tile 34', img:'img/outdoor/Screenshot 2025-10-15 193659.png'},
+  {id:'p35', name:'193709', category:'outdoor', size:'800x800', finish:'Satin', price:434, desc:'outdoor tile 35', img:'img/outdoor/Screenshot 2025-10-15 193709.png'},
+  {id:'p36', name:'193718', category:'outdoor', size:'600x900', finish:'Stone', price:499, desc:'outdoor tile 36', img:'img/outdoor/Screenshot 2025-10-15 193718.png'},
+  {id:'p37', name:'193728', category:'outdoor', size:'400x800', finish:'Matt', price:460, desc:'outdoor tile 37', img:'img/outdoor/Screenshot 2025-10-15 193728.png'},
+  {id:'p38', name:'193738', category:'outdoor', size:'600x600', finish:'Glossy', price:426, desc:'outdoor tile 38', img:'img/outdoor/Screenshot 2025-10-15 193738.png'},
+  {id:'p39', name:'193747', category:'outdoor', size:'300x450', finish:'Textured', price:487, desc:'outdoor tile 39', img:'img/outdoor/Screenshot 2025-10-15 193747.png'},
+  {id:'p40', name:'193758', category:'outdoor', size:'800x1200', finish:'Wood', price:471, desc:'outdoor tile 40', img:'img/outdoor/Screenshot 2025-10-15 193758.png'},
+  {id:'p41', name:'193811', category:'outdoor', size:'600x1200', finish:'Matt', price:475, desc:'outdoor tile 41', img:'img/outdoor/Screenshot 2025-10-15 193811.png'},
+  {id:'p42', name:'193823', category:'outdoor', size:'600x600', finish:'Stone', price:462, desc:'outdoor tile 42', img:'img/outdoor/Screenshot 2025-10-15 193823.png'},
+  {id:'p43', name:'193830', category:'outdoor', size:'800x800', finish:'Textured', price:489, desc:'outdoor tile 43', img:'img/outdoor/Screenshot 2025-10-15 193830.png'},
+  {id:'p44', name:'193846', category:'outdoor', size:'600x900', finish:'Rustic', price:436, desc:'outdoor tile 44', img:'img/outdoor/Screenshot 2025-10-15 193846.png'},
+  {id:'p45', name:'193857', category:'outdoor', size:'400x800', finish:'Satin', price:501, desc:'outdoor tile 45', img:'img/outdoor/Screenshot 2025-10-15 193857.png'},
+  {id:'p46', name:'193905', category:'outdoor', size:'600x600', finish:'Matt', price:472, desc:'outdoor tile 46', img:'img/outdoor/Screenshot 2025-10-15 193905.png'},
+  {id:'p47', name:'193917', category:'outdoor', size:'300x600', finish:'Glossy', price:444, desc:'outdoor tile 47', img:'img/outdoor/Screenshot 2025-10-15 193917.png'},
+  {id:'p48', name:'193928', category:'outdoor', size:'800x1200', finish:'Stone', price:458, desc:'outdoor tile 48', img:'img/outdoor/Screenshot 2025-10-15 193928.png'},
+  {id:'p49', name:'201610', category:'outdoor', size:'600x900', finish:'Rustic', price:498, desc:'outdoor tile 49', img:'img/outdoor/Screenshot 2025-10-15 201610.png'},
+  {id:'p50', name:'201616', category:'outdoor', size:'600x600', finish:'Matt', price:429, desc:'outdoor tile 50', img:'img/outdoor/Screenshot 2025-10-15 201616.png'},
+  {id:'p51', name:'201624', category:'outdoor', size:'400x400', finish:'Glossy', price:476, desc:'outdoor tile 51', img:'img/outdoor/Screenshot 2025-10-15 201624.png'},
+  {id:'p52', name:'201631', category:'outdoor', size:'800x800', finish:'Textured', price:485, desc:'outdoor tile 52', img:'img/outdoor/Screenshot 2025-10-15 201631.png'},
+  {id:'p53', name:'201639', category:'outdoor', size:'600x1200', finish:'Wood', price:443, desc:'outdoor tile 53', img:'img/outdoor/Screenshot 2025-10-15 201639.png'},
+  {id:'p54', name:'201648', category:'outdoor', size:'400x800', finish:'Stone', price:469, desc:'outdoor tile 54', img:'img/outdoor/Screenshot 2025-10-15 201648.png'},
+  {id:'p55', name:'201702', category:'outdoor', size:'600x900', finish:'Rustic', price:499, desc:'outdoor tile 55', img:'img/outdoor/Screenshot 2025-10-15 201702.png'},
+  {id:'p56', name:'201719', category:'outdoor', size:'800x1200', finish:'Satin', price:431, desc:'outdoor tile 56', img:'img/outdoor/Screenshot 2025-10-15 201719.png'},
+  {id:'p57', name:'201729', category:'outdoor', size:'600x600', finish:'Matt', price:468, desc:'outdoor tile 57', img:'img/outdoor/Screenshot 2025-10-15 201729.png'},
+  {id:'p58', name:'201736', category:'outdoor', size:'400x400', finish:'Textured', price:487, desc:'outdoor tile 58', img:'img/outdoor/Screenshot 2025-10-15 201736.png'},
+  {id:'p59', name:'201746', category:'outdoor', size:'600x1200', finish:'Glossy', price:427, desc:'outdoor tile 59', img:'img/outdoor/Screenshot 2025-10-15 201746.png'},
+  {id:'p60', name:'201815', category:'outdoor', size:'800x800', finish:'Stone', price:480, desc:'outdoor tile 60', img:'img/outdoor/Screenshot 2025-10-15 201815.png'}
+];
+
+
+
+    // helper to escape HTML when injecting dynamic content
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"'`=\/]/g, function(s) {
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','/':'&#47;','`':'&#96;','=':'&#61;'})[s];
+      });
+    }
+
+    // create product card column
+    function makeProductCol(item) {
+      const $col = $(`
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-col">
+          <div class="card border-0 mb-2 product-card" tabindex="0"
+                data-id="${item.id}"
+                data-name="${escapeHtml(item.name)}"
+                data-category="${escapeHtml(item.category)}"
+                data-size="${escapeHtml(item.size)}"
+                data-finish="${escapeHtml(item.finish)}"
+                data-price="${escapeHtml(item.price)}"
+                data-desc="${escapeHtml(item.desc)}"
+                data-img="${escapeHtml(item.img)}">
+            <img class="card-img-top" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='img/interior.png'">
+            <div class="card-body bg-white p-4">
+              <div class="d-flex align-items-center mb-3">
+                <a class="btn btn-primary open-detail" href="javascript:void(0)"><i class="fa fa-link"></i></a>
+                <h5 class="m-0 ml-3 text-truncate">${escapeHtml(item.name)}</h5>
+              </div>
+              <p>${escapeHtml(item.size)}</p>
+            </div>
+          </div>
+        </div>
+      `);
+      return $col;
+    }
+
+    // populate product grid with PRODUCTS
+    function populateProductGrid() {
+      const $grid = $('#productGrid').empty();
+      PRODUCTS.forEach(function(p){ $grid.append(makeProductCol(p)); });
+    }
+
+    // populate filter select options from product cards
+    function populateFilterOptions() {
+      const categories = new Set(), sizes = new Set(), finishes = new Set();
+      $('#productGrid .product-card').each(function(){
+        const $c = $(this);
+        categories.add(String($c.data('category') || '').trim());
+        sizes.add(String($c.data('size') || '').trim());
+        finishes.add(String($c.data('finish') || '').trim());
+      });
+      function buildOptions($select, set) {
+        $select.empty().append('<option value="">All</option>');
+        Array.from(set).filter(Boolean).sort().forEach(v => $select.append(`<option value="${v}">${v}</option>`));
+      }
+      buildOptions($('#filterCategory'), categories);
+      buildOptions($('#filterSize'), sizes);
+      buildOptions($('#filterFinish'), finishes);
+    }
+
+    // open modal for a card
+    function openProductModal($card) {
+      const id = $card.data('id') || '';
+      const name = $card.data('name') || '';
+      const category = $card.data('category') || '';
+      const size = $card.data('size') || '';
+      const finish = $card.data('finish') || '';
+      const price = $card.data('price') || '';
+      const desc = $card.data('desc') || '';
+      const img = $card.data('img') || $card.find('img').attr('src');
+
+      $('#modalName').text(name);
+      $('#productModalLabel').text(name);
+      $('#modalCategory').text(category);
+      $('#modalSize').text(size);
+      $('#modalFinish').text(finish);
+      $('#modalPrice').text(price);
+      $('#modalDesc').text(desc);
+      $('#modalImg').attr('src', img).attr('alt', name);
+      $('#modalQty').val(1);
+
+      $('#addToQuote').data('productId', id);
+      $('#addToQuote').data('productObj', { id, name, category, size, finish, price, img });
+
+      $('#productModal').modal('show');
+    }
+
+    // render a page of product columns
+    function renderPage(cardsArray, page) {
+      // ensure page is within bounds
+      const totalItems = cardsArray.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      const p = Math.min(Math.max(1, page), totalPages);
+      currentPage = p;
+
+      // hide all first, then show only the needed ones
+      $('#productGrid .product-col').hide();
+      const start = (p - 1) * ITEMS_PER_PAGE;
+      const end = start + ITEMS_PER_PAGE;
+      const pageItems = cardsArray.slice(start, end);
+      pageItems.forEach($col => $col.show());
+
+      // no items notice
+      if (totalItems === 0) {
+        if ($('#noItemsNotice').length === 0) {
+          $('#productGrid').append('<div id="noItemsNotice" class="col-12"><p class="small-muted">No items found.</p></div>');
+        }
+      } else {
+        $('#noItemsNotice').remove();
+      }
+
+      buildPagination(totalItems, p);
+    }
+
+    function buildPagination(totalItems, page) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      const $p = $('#paginationControls').empty();
+
+      // clamp page
+      const current = Math.min(Math.max(1, page), totalPages);
+
+      // Previous button
+      if (current <= 1) {
+        $p.append(`<li class="page-item disabled"><a class="page-link" href="#" data-page="${current-1}" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a></li>`);
+      } else {
+        $p.append(`<li class="page-item"><a class="page-link" href="#" data-page="${current-1}" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a></li>`);
+      }
+
+      // page number buttons (limit number of buttons shown)
+      const maxButtons = 7;
+      let startPage = Math.max(1, current - Math.floor(maxButtons / 2));
+      let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+      if (endPage - startPage < maxButtons - 1) {
+        startPage = Math.max(1, endPage - maxButtons + 1);
+      }
+      for (let i = startPage; i <= endPage; i++) {
+        const cls = (i === current) ? 'page-item active' : 'page-item';
+        $p.append(`<li class="${cls}"><a class="page-link" href="#" data-page="${i}">${i}</a></li>`);
+      }
+
+      // Next button
+      if (current >= totalPages) {
+        $p.append(`<li class="page-item disabled"><a class="page-link" href="#" data-page="${current+1}" aria-label="Next"><span aria-hidden="true">&raquo;</span></a></li>`);
+      } else {
+        $p.append(`<li class="page-item"><a class="page-link" href="#" data-page="${current+1}" aria-label="Next"><span aria-hidden="true">&raquo;</span></a></li>`);
+      }
+    }
+
+    // apply filters
+    function applyFilters(autoOpenSingle) {
+      const cat = $('#filterCategory').val();
+      const size = $('#filterSize').val();
+      const finish = $('#filterFinish').val();
+      const matches = [];
+      $('#productGrid .product-col').each(function(){
+        const $col = $(this); const $c = $col.find('.product-card').first(); let match = true;
+        if (cat && ($c.data('category')+'') !== cat) match = false;
+        if (size && ($c.data('size')+'') !== size) match = false;
+        if (finish && ($c.data('finish')+'') !== finish) match = false;
+        if (match) matches.push($col);
+      });
+      currentFilteredCards = matches;
+      currentPage = 1;
+      renderPage(currentFilteredCards, currentPage);
+      if (autoOpenSingle && matches.length === 1) {
+        const $onlyCard = matches[0].find('.product-card').first();
+        $('html, body').animate({ scrollTop: matches[0].offset().top - 100 }, 300);
+        openProductModal($onlyCard);
+      }
+    }
+
+    $(function() {
+      populateProductGrid();
+      populateFilterOptions();
+      // map DOM elements to jQuery objects array
+      currentFilteredCards = $('#productGrid .product-col').toArray().map(el => $(el));
+      renderPage(currentFilteredCards, currentPage);
+
+      // open modal on click / enter
+      $('#productGrid').on('click', '.product-card, .open-detail', function(e){
+        const $card = $(this).closest('.product-card'); openProductModal($card);
+      });
+      $('#productGrid').on('keydown', '.product-card', function(e){ if (e.key === 'Enter' || e.keyCode === 13) openProductModal($(this)); });
+
+      $('#applyFiltersBtn').on('click', function(){ applyFilters(true); });
+      $('#filterCategory, #filterSize, #filterFinish').on('change', function(){ applyFilters(true); });
+      $('#clearFilters').on('click', function(){ $('#filterCategory, #filterSize, #filterFinish').val(''); applyFilters(false); });
+
+      // pagination clicks
+      $('#paginationControls').on('click', 'a.page-link', function(e){
+        e.preventDefault();
+        const p = parseInt($(this).data('page'), 10) || 1;
+        // clamp to valid range
+        const totalItems = currentFilteredCards.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+        const targetPage = Math.min(Math.max(1, p), totalPages);
+        currentPage = targetPage;
+        renderPage(currentFilteredCards, currentPage);
+        $('html, body').animate({ scrollTop: $('#productGrid').offset().top - 120 }, 250);
+      });
+
+      // add to quote
+      $('#addToQuote').on('click', function(){
+        const product = $(this).data('productObj'); const qty = parseInt($('#modalQty').val() || 1, 10);
+        if (!product || !product.id) { alert('Product data missing.'); return; }
+        const quote = getQuote(); const existing = quote.find(i => i.id === product.id);
+        if (existing) existing.qty = (existing.qty || 0) + qty; else quote.push(Object.assign({}, product, { qty }));
+        saveQuote(quote); $('#productModal').modal('hide'); showTempAlert(product.name + ' added to quote ('+qty+')', 2500);
+      });
+
+      function renderQuoteModal() {
+        const quote = getQuote(); const $b = $('#quoteBody').empty();
+        if (!quote.length) { $b.append('<p class="small-muted">No items in your quote yet.</p>'); return; }
+        quote.forEach(function(item){
+          const html = `<div class="quote-item d-flex justify-content-between align-items-center"><div style="flex:1;"><div class="font-weight-600">${escapeHtml(item.name)}</div><div class="small-muted">Qty: ${item.qty} • ${escapeHtml(item.size)} • ${escapeHtml(item.finish)}</div></div><div style="text-align:right; margin-left:10px;"><div class="font-weight-600">₹${(item.price || 0) * (item.qty || 1)}</div><div class="small-muted"><a href="#" class="remove-quote-item" data-id="${item.id}">Remove</a></div></div></div>`;
+          $b.append(html);
+        });
+      }
+
+      $('#openQuote').on('click', function(){ renderQuoteModal(); $('#quoteModal').modal('show'); });
+
+      $('#quoteBody').on('click', '.remove-quote-item', function(e){ e.preventDefault(); const id = $(this).data('id'); let q = getQuote(); q = q.filter(i => i.id !== id); saveQuote(q); renderQuoteModal(); });
+
+      $('#clearQuote').on('click', function(){ if (!confirm('Clear all items from the quote?')) return; saveQuote([]); renderQuoteModal(); });
+
+      $('#sendQuote').on('click', function(){
+        const quote = getQuote(); if (!quote.length) { alert('No items to send.'); return; }
+        let body = 'Hello,%0D%0A%0AI would like a quote for the following items:%0D%0A%0A';
+        quote.forEach(function(it, idx){ body += (idx+1)+'. '+it.name+' — Qty: '+it.qty+' — Size: '+(it.size||'')+' — Finish: '+(it.finish||'')+' — Price/pc: ₹'+(it.price||'')+'%0D%0A'; });
+        body += '%0D%0APlease contact me with pricing and availability.%0D%0A%0D%0AThanks,%0D%0A';
+        const subject = encodeURIComponent('Quote Request - Kanna Tiles Mart');
+        const mailto = 'mailto:kannatilesmart@gmail.com?subject='+subject+'&body='+body;
+        window.location.href = mailto;
+      });
+
+      function showTempAlert(msg, timeout) { const $a = $('<div class="alert alert-success" role="alert" style="position:fixed;right:18px;bottom:90px;z-index:1200;">'+msg+'</div>'); $('body').append($a); setTimeout(()=> $a.fadeOut(300, ()=> $a.remove()), timeout || 2000); }
+
+      updateQuoteCount();
+      applyFilters(false);
+    });
+  </script>
+</body>
+</html>
